@@ -10,11 +10,11 @@ One command. Any V stack.
 
 [![CI Tests](https://github.com/Create-Vlang-App/create-vlang-app/actions/workflows/test.yml/badge.svg)](https://github.com/Create-Vlang-App/create-vlang-app/actions/workflows/test.yml)
 [![Lint](https://github.com/Create-Vlang-App/create-vlang-app/actions/workflows/lint.yml/badge.svg)](https://github.com/Create-Vlang-App/create-vlang-app/actions/workflows/lint.yml)
-[![Release](https://img.shields.io/github/v/release/Create-Vlang-App/create-vlang-app?filter=create-vlang-app%40*&style=flat-square&label=Release)](https://github.com/Create-Vlang-App/create-vlang-app/releases/tag/create-vlang-app%400.1.0)
+[![Release](https://img.shields.io/github/v/release/Create-Vlang-App/create-vlang-app?filter=create-vlang-app%40*&style=flat-square&label=Release)](https://github.com/Create-Vlang-App/create-vlang-app/releases/latest)
 [![V](https://img.shields.io/badge/V-master-4B6EAF?style=flat-square)](https://github.com/vlang/v/tree/master)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Website](https://img.shields.io/badge/site-create--awesome--vlang--app.vercel.app-8B5CF6?style=flat-square)](https://create-awesome-vlang-app.vercel.app)
-[![AUR](https://img.shields.io/aur/version/create-vlang-app?style=flat-square&label=AUR&logo=archlinux)](https://aur.archlinux.org/packages/create-vlang-app)
+[![AUR](https://img.shields.io/aur/version/create-awesome-vlang-app-bin?style=flat-square&label=AUR&logo=archlinux)](https://aur.archlinux.org/packages/create-awesome-vlang-app-bin)
 [![Homebrew](https://img.shields.io/badge/homebrew-Create--Vlang--App%2Ftap-orange?style=flat-square&logo=homebrew)](https://github.com/Create-Vlang-App/homebrew-tap)
 [![Discord](https://img.shields.io/discord/1527933660764831825?style=flat-square&label=Discord&logo=discord&logoColor=white)](https://discord.gg/bR5VyATgka)
 [![Mentioned in Awesome V](https://awesome.re/mentioned-badge.svg)](https://github.com/vlang/awesome-v)
@@ -36,7 +36,7 @@ wget -qO- https://create-awesome-vlang-app.vercel.app/install.sh | sh
 ```
 
 Installs `create-vlang-app` and a `create-awesome-vlang-app` alias into `~/.local/bin`
-(override with `CVA_INSTALL_DIR`). Pin a version with `CVA_VERSION=0.1.0`.
+(override with `CVA_INSTALL_DIR`). Pin a version with `CVA_VERSION=0.2.3`.
 
 Then scaffold:
 
@@ -54,16 +54,16 @@ curl -fsSL https://raw.githubusercontent.com/Create-Vlang-App/create-vlang-app/m
 
 ### Manual / pin a Release asset
 
-Download a specific platform binary from [`create-vlang-app@0.1.0`](https://github.com/Create-Vlang-App/create-vlang-app/releases/tag/create-vlang-app%400.1.0):
+Download a specific platform binary from the [latest release](https://github.com/Create-Vlang-App/create-vlang-app/releases/latest) (e.g. [`create-vlang-app@0.2.3`](https://github.com/Create-Vlang-App/create-vlang-app/releases/tag/create-vlang-app%400.2.3)):
 
 ```bash
 curl -fsSL -o create-vlang-app \
-  "https://github.com/Create-Vlang-App/create-vlang-app/releases/download/create-vlang-app%400.1.0/create-vlang-app-linux-x86_64"
+  "https://github.com/Create-Vlang-App/create-vlang-app/releases/download/create-vlang-app%400.2.3/create-vlang-app-linux-x86_64"
 chmod +x create-vlang-app
 mv create-vlang-app ~/.local/bin/
 ```
 
-Also available via [Homebrew](https://github.com/Create-Vlang-App/homebrew-tap) (`brew tap Create-Vlang-App/tap && brew install create-vlang-app`) and [AUR](https://aur.archlinux.org/packages/create-vlang-app).
+Also available via [Homebrew](https://github.com/Create-Vlang-App/homebrew-tap) (`brew tap Create-Vlang-App/tap && brew install create-vlang-app`) and AUR ([`create-awesome-vlang-app-bin`](https://aur.archlinux.org/packages/create-awesome-vlang-app-bin) prebuilt, or [`create-awesome-vlang-app`](https://aur.archlinux.org/packages/create-awesome-vlang-app) from source).
 
 ### Build from source
 

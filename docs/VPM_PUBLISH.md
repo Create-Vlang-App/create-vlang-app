@@ -4,11 +4,11 @@
 
 `v install create-vlang-app` after GitHub Release `create-vlang-app@X.Y.Z`.
 
-## Current status (0.2.2)
+## Current status (0.2.3)
 
 - **Primary install path (interim):** `curl|sh` via [`scripts/install.sh`](../scripts/install.sh) → GitHub Release binary (`create-vlang-app-linux-x86_64` + `SHA256SUMS`).
 - **Hero URL:** `https://create-awesome-vlang-app.vercel.app/install.sh`
-- **VPM registration:** may require interactive maintainer steps on [vlang/vpm](https://github.com/vlang/vpm). Until registered, document Release as the supported CI/install channel.
+- **VPM registration:** `https://vpm.vlang.io/api/packages/create-vlang-app` currently returns `"404"`. All `v.mod` manifests (`0.2.3`) and release assets are ready, while registration on [vpm.vlang.io](https://vpm.vlang.io) / [vlang/vpm](https://github.com/vlang/vpm) remains blocked on external interactive maintainer approval. Until registered, document Release as the supported CI/install channel.
 
 ## Steps
 
