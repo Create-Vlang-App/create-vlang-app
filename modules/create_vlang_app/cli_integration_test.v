@@ -201,3 +201,23 @@ fn test_config_path_invalid_json_errors() {
 	assert res.exit_code == 2, res.output
 	assert res.output.contains('invalid config file')
 }
+
+fn test_scaffold_sets_vmod_name_from_project_dir() {
+	repo := os.dir(os.dir(os.dir(@FILE)))
+	bin := os.join_path(repo, 'create-vlang-app')
+	src := os.join_path(repo, 'modules/create_vlang_app_core/testdata/layers/base')
+	dst := os.join_path(os.temp_dir(), 'My-Vulpi-CLI-App')
+	os.rmdir_all(dst) or {}
+	defer {
+		os.rmdir_all(dst) or {}
+	}
+	res := os.execute('"${bin}" "${dst}" --template file://${src} --no-interactive --force --no-install')
+	assert res.exit_code == 0, res.output
+	vmod := os.read_file(os.join_path(dst, 'v.mod')) or {
+		assert false, 'v.mod missing'
+		return
+	}
+	assert vmod.contains("name: 'my_vulpi_cli_app'"), vmod
+	assert vmod.contains("version: '0.1.0'"), vmod
+	assert vmod.contains("license: 'MIT'"), vmod
+}

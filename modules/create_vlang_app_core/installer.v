@@ -16,6 +16,7 @@ pub:
 	catalog_url     string
 }
 
+// scaffold materializes a template and optional addons into `opts.project_dir`.
 pub fn scaffold(opts ScaffoldOptions) ! {
 	if opts.project_dir == '' {
 		return error(new_error(code_install, 'project directory required').msg())
@@ -73,7 +74,7 @@ pub fn scaffold(opts ScaffoldOptions) ! {
 		return err
 	}
 
-	// Merge v.mod files from layers if present
+	// Merge v.mod files from layers if present and substitute project name from target dir
 	mut vmods := []string{}
 	for layer in layers {
 		candidate := os.join_path(layer, 'v.mod')
@@ -82,7 +83,11 @@ pub fn scaffold(opts ScaffoldOptions) ! {
 		}
 	}
 	if vmods.len > 0 {
-		merge_vmod_files(vmods, os.join_path(opts.project_dir, 'v.mod')) or {}
+		project_name := project_name_from_dir(opts.project_dir)
+		merge_vmod_files_for_project(vmods, os.join_path(opts.project_dir, 'v.mod'), project_name) or {
+			cleanup_on_failure(opts)
+			return err
+		}
 	}
 
 	cfg_path := os.join_path(opts.project_dir, 'cva.config.json')
